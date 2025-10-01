@@ -1,0 +1,87 @@
+/* ===== БАЗОВЫЕ СТИЛИ ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+/* ===== КОНТЕЙНЕР СТРАНИЦЫ ===== */
+/* ИЗМЕНЕНИЕ: Добавили CSS Grid для основного макета страницы */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    /* Новое: Сеточный макет для семантических областей */
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
+}
+
+/* ===== ШАПКА ===== */
+.header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    /* Новое: Привязка к области сетки */
+    grid-area: header;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.nav {
+background: #2c3e50;
+padding: 20px 0;
+/* Новое: Привязка к области сетки */
+grid-area: nav;
+}
+.nav-list {
+list-style: none;
+margin: 0;
+padding: 0;
+display: flex;
+justify-content: center;
+gap: 25px;
+}
+.nav-item {
+margin: 0;
+}
+.nav-link {
+color: white;
+text-decoration: none;
+padding: 12px 25px;
+border-radius: 25px;
+transition: all 0.3s ease;
+font-weight: 500;
+}
+.nav-link:hover {
+background: rgba(255,255,255,0.1);
+transform: translateY(-2px);
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+/* Новое: Медиа-запросы для мобильных устройств */
+@media (max-width: 768px) {
+    .nav-list {
+    flex-direction: column;
+    gap: 10px;
+}
+.skills-grid {
+grid-template-columns: 1fr;
+}
+.experience-grid {
+grid-template-columns: 1fr;
+}
+main.content {
+padding: 20px;
+}
+}
